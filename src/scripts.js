@@ -10,8 +10,8 @@ const SECTIONS = [
   {id:"advanced",   n:"08", t:"Advanced training", k:"product manager designer pm ux ui visual design research figma tailwind accessibility 508 wcag ethics jobs to be done story mapping roadmap"},
   {id:"onsite",     n:"09", t:"Onsite & logistics", k:"innovation tower parking garage gym badge swag offsite austin red river"},
   {id:"tad",        n:"10", t:"Temporary duty",  k:"tad dts conops travel sharepoint tracker director approval"},
-  {id:"resources",  n:"11", t:"Resources",       k:"books reading cs50 odin boot.dev bah housing childcare schools links tricare capmetro"},
-  {id:"directory",  n:"12", t:"Directory",       k:"contacts phone email ortiz oblak averette slone references mco far"}
+  {id:"resources",  n:"11", t:"Resources",       k:"books reading cs50 odin boot.dev discipline resources bah pay benefits housing childcare schools family community texas austin area info livelihood utilities tricare capmetro mcdog online linkedin"},
+  {id:"directory",  n:"12", t:"Directory",       k:"contacts phone email ortiz oblak arrieta averette proffitt sherlund slone references mco far"}
 ];
 
 const CONTRACTOR = {
@@ -43,7 +43,7 @@ const DRESS = {
     f:["Dress","Slacks or conservative skirt","Button-up blouse or equivalent","Blazer or suit coat","Conservative dress shoes complementary to the attire","Belt, stockings or socks as necessary","Fleece or non-military all-weather jacket optional","Conservative jewelry complementary to the attire","A handbag that complements the attire, where suitable"]
   },
   business:{
-    lede:"Less formal, yet still a professional appearance. This is the MCSWF default for day-to-day work unless you are directed otherwise.",
+    lede:"Less formal, yet still a professional appearance. This is the MCDOG default for day-to-day work unless you are directed otherwise.",
     m:["Slacks","Jeans, with no holes or tears","Button-up shirt with collar","Shoes complementary to the attire","Belt and socks complementary to the attire","Ties may be worn if required","Fleece or non-military all-weather jacket optional","Hats will not be worn"],
     f:["Slacks, conservative skirt, or dress","Button-up blouse or equivalent","Conservative dress shoes complementary to the attire","Belt, stockings or socks as necessary","Fleece or non-military all-weather jacket optional","Jewelry that is conservative and within <span class='ref'>MCO 1020.34H</span>","A handbag that complements the attire, where suitable"]
   },
@@ -155,6 +155,28 @@ document.querySelectorAll('[data-d]').forEach(b => {
   });
 });
 paintDress('business');
+
+/* ============ RESOURCES TABS + DROPDOWNS ============ */
+/* Content lives in src/sections/12-resources.html; this only toggles visibility. */
+document.querySelectorAll('[data-r]').forEach(btn => {
+  btn.addEventListener('click', () => {
+    document.querySelectorAll('[data-r]').forEach(b => {
+      const on = b === btn;
+      b.setAttribute('aria-selected', String(on));
+      const panel = document.getElementById('rp-' + b.dataset.r);
+      if (panel) panel.hidden = !on;
+    });
+  });
+});
+
+document.querySelectorAll('.drop-btn').forEach(btn => {
+  btn.addEventListener('click', () => {
+    const drop = btn.closest('.drop'), body = drop.querySelector('.drop-d');
+    const open = drop.classList.toggle('open');
+    body.hidden = !open;
+    btn.setAttribute('aria-expanded', String(open));
+  });
+});
 
 /* ============ RETURN TO TOP ============ */
 (function toTop(){

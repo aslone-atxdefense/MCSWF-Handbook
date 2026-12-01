@@ -3,12 +3,12 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="description" content="Member Standards Handbook for the U.S. Marine Corps Software Factory - standards, training tracks, and check-in for new members.">
+<meta name="description" content="Member Standards Handbook for the U.S. Marine Corps Digital Operation Group - standards, training tracks, and check-in for new members.">
 <meta name="robots" content="noindex, nofollow">
 <meta name="referrer" content="no-referrer">
 <link rel="icon" href="seal.png" type="image/png">
 <link rel="apple-touch-icon" href="seal.png">
-<title>MCSWF Standards Handbook</title>
+<title>MCDOG Standards Handbook</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Oswald:wght@300;400;500;600&family=IBM+Plex+Sans:ital,wght@0,400;0,500;0,600;1,400&family=IBM+Plex+Mono:wght@400;500;600&display=swap">
@@ -285,6 +285,23 @@ h4.min-h{font-family:var(--f-body);font-size:17px;font-weight:600;letter-spacing
 }
 .step-d{padding:0 18px 18px 76px;color:var(--ink-2);font-size:15.5px}
 
+/* ============ DROPDOWN CATEGORIES ============ */
+.drops{display:flex;flex-direction:column;border:1px solid var(--rule)}
+.drop{border-bottom:1px solid var(--rule)}
+.drop:last-child{border-bottom:0}
+.drop-btn{
+  width:100%;display:flex;align-items:center;justify-content:space-between;gap:14px;
+  background:none;border:0;padding:14px 18px;cursor:pointer;text-align:left;color:var(--ink);
+  font-family:var(--f-display);font-size:16.5px;font-weight:500;
+  letter-spacing:.045em;text-transform:uppercase
+}
+.drop-btn:hover{background:var(--surface-2)}
+.drop-x{font-family:var(--f-mono);font-size:16px;color:var(--ink-3);transition:transform .2s ease;flex:none}
+.drop.open .drop-x{transform:rotate(45deg)}
+.drop-d{padding:0 18px 16px}
+.drop-d[hidden]{display:none}
+.drop-d .links{border-top:0;margin-bottom:0}
+
 /* ============ TABLES ============ */
 .tbl-scroll{overflow-x:auto;border:1px solid var(--rule)}
 table{width:100%;border-collapse:collapse;font-size:14px}
@@ -432,7 +449,7 @@ html{scroll-behavior:smooth}
 
 <div class="topbar">
   <img src="seal.png" alt="">
-  <b>MCSWF Standards Handbook</b>
+  <b>MCDOG Standards Handbook</b>
   <button id="drawerBtn" class="burger" type="button"
           aria-expanded="false" aria-controls="drawer" aria-label="Open section index">
     <span class="burger-box" aria-hidden="true"><i></i><i></i><i></i></span>
@@ -444,10 +461,10 @@ html{scroll-behavior:smooth}
   <aside class="rail">
     <div class="rail-head">
       <div class="rail-mark">
-        <img src="seal.png" alt="Marine Corps Software Factory seal">
+        <img src="seal.png" alt="Marine Corps Digital Operation Group seal">
         <div>
           <b>Standards<br>Handbook</b>
-          <span>MCSWF &middot; Austin, TX</span>
+          <span>MCDOG &middot; Austin, TX</span>
         </div>
       </div>
       <input class="rail-search" id="search" type="search" placeholder="Filter — try PFT, badge, TAD" aria-label="Filter handbook sections">
@@ -462,8 +479,8 @@ html{scroll-behavior:smooth}
     <header class="hero">
       <canvas id="camo" aria-hidden="true"></canvas>
       <div class="wrap-wide">
-        <img class="hero-seal" src="seal.png" alt="U.S. Marine Corps Software Factory seal">
-        <div class="eyebrow">U.S. Marine Corps Software Factory</div>
+        <img class="hero-seal" src="seal.png" alt="U.S. Marine Corps Digital Operation Group seal">
+        <div class="eyebrow">U.S. Marine Corps Digital Operation Group</div>
         <h1><span class="thin">Member</span>Standards Handbook</h1>
         <div class="hero-motto">By Marines, For Marines</div>
         <p class="hero-lede">You are one of the active-duty Marines selected to prove this capability belongs inside the uniformed force. This handbook is the single source for the standards of appearance, conduct, and customs you will be held to here.</p>
@@ -483,7 +500,7 @@ html{scroll-behavior:smooth}
         <div class="sec-head">
           <div class="num">ARTICLE 01</div>
           <h2>Mission &amp; Values</h2>
-          <p class="sub">Why MCSWF exists, and the four values every member is measured against.</p>
+          <p class="sub">Why MCDOG exists, and the four values every member is measured against.</p>
         </div>
 
         <div class="vals">
@@ -501,8 +518,8 @@ html{scroll-behavior:smooth}
         <h3 class="sub-h">Vision</h3>
         <div class="prose">
           <p>An institutionalized Marine-led software development capability, complete with full career paths in a new occupational field, that revolutionizes how the Marine Corps operates in the digital domain.</p>
-          <p>MCSWF will become the premier upskilling organization for software development within the Marine Corps and, through partnership with other services and industry, a model for the broader DoD. Through a centralized C2 organization at MCSWF HQ, supported by Data Warfare Platoons at the tactical edge, we will deliver trained Marines capable of producing innovative, mission-focused software solutions — incorporating cutting-edge commercial technology, data science, and AI — that enhance command and control, optimize processes, and accelerate operational efficiencies across all warfighting functions.</p>
-          <p>The modern battlefield exists over thousands of miles and across multiple domains. MCSWF will address these challenges by supplying commanders with fully trained software Marines, fully enabling them to &ldquo;locate, close with, and destroy&rdquo; the enemy.</p>
+          <p>MCDOG will become the premier upskilling organization for software development within the Marine Corps and, through partnership with other services and industry, a model for the broader DoD. Through a centralized C2 organization at MCDOG HQ, supported by Data Warfare Platoons at the tactical edge, we will deliver trained Marines capable of producing innovative, mission-focused software solutions — incorporating cutting-edge commercial technology, data science, and AI — that enhance command and control, optimize processes, and accelerate operational efficiencies across all warfighting functions.</p>
+          <p>The modern battlefield exists over thousands of miles and across multiple domains. MCDOG will address these challenges by supplying commanders with fully trained software Marines, fully enabling them to &ldquo;locate, close with, and destroy&rdquo; the enemy.</p>
         </div>
 
         <h3 class="sub-h">Endstate</h3>
@@ -512,9 +529,9 @@ html{scroll-behavior:smooth}
 
         <h3 class="sub-h">Purpose of this handbook</h3>
         <div class="prose">
-          <p>This handbook gives Marines and staff a one-source document that defines the standards of appearance, conduct, and military customs and courtesy. MCSWF standards are an <strong>enforcement and enhancement</strong> of Marine Corps standards and orders — they will never violate Marine Corps standards or common expectations for conduct, appearance, and military bearing.</p>
+          <p>This handbook gives Marines and staff a one-source document that defines the standards of appearance, conduct, and military customs and courtesy. MCDOG standards are an <strong>enforcement and enhancement</strong> of Marine Corps standards and orders — they will never violate Marine Corps standards or common expectations for conduct, appearance, and military bearing.</p>
         </div>
-        <div class="note" style="margin-top:15px">Due to the unique nature of our mission, this is a living document. MCSWF leadership reserves the right to change or adjust it as the organization matures.</div>
+        <div class="note" style="margin-top:15px">Due to the unique nature of our mission, this is a living document. MCDOG leadership reserves the right to change or adjust it as the organization matures.</div>
       </section>
 
       <!-- ===== 02 WELCOME ===== -->
@@ -525,15 +542,15 @@ html{scroll-behavior:smooth}
           <p class="sub">From the Director and the Senior Enlisted Advisor.</p>
         </div>
         <div class="prose">
-          <p>On behalf of the Marine Corps Software Factory, we extend our sincerest congratulations on your selection to the MCSWF. You are one of only 18 active-duty Marines chosen to demonstrate that this capability should be an organic part of our uniformed force. We are counting on you to help carry out our vision of expanding technological education and advancing the development of our Marines.</p>
-          <p>Becoming a member of the MCSWF is not just an achievement you should be proud of; it is a commitment to uphold the highest standards. <strong>Marines in the Software Factory will be held to a higher standard than average</strong>, with expectations that exceed those of many in the Fleet Marine Force. You will gain more exposure to the Marine Air-Ground Task Force than most Marines. Through the training we provide and your extensive FMF exposure, your knowledge and experience will reach levels that few Marines will ever attain.</p>
+          <p>On behalf of the Marine Corps Digital Operation Group, we extend our sincerest congratulations on your selection to the MCDOG. You are one of only 18 active-duty Marines chosen to demonstrate that this capability should be an organic part of our uniformed force. We are counting on you to help carry out our vision of expanding technological education and advancing the development of our Marines.</p>
+          <p>Becoming a member of the MCDOG is not just an achievement you should be proud of; it is a commitment to uphold the highest standards. <strong>Marines in the Software Factory will be held to a higher standard than average</strong>, with expectations that exceed those of many in the Fleet Marine Force. You will gain more exposure to the Marine Air-Ground Task Force than most Marines. Through the training we provide and your extensive FMF exposure, your knowledge and experience will reach levels that few Marines will ever attain.</p>
           <p>In our experience in the Marine Corps, we have witnessed the shift from analog systems to software-defined solutions. We believe this initiative represents the future of the IT community, regardless of MOS, and could potentially evolve into a new military occupational specialty altogether.</p>
           <p>You, the new generation of Marines, are the driving force behind making this vision a permanent and sustainable capability for the Marine Corps.</p>
-          <p>Again, welcome to the Marine Corps Software Factory. You will find your time here personally challenging and professionally rewarding.</p>
+          <p>Again, welcome to the Marine Corps Digital Operation Group. You will find your time here personally challenging and professionally rewarding.</p>
         </div>
         <div class="cards" style="margin-top:26px">
-          <div class="card"><div class="rank">Major</div><b>Will Oblak</b><div class="role">MCSWF Director</div></div>
-          <div class="card"><div class="rank">Master Sergeant</div><b>Jeff Averette</b><div class="role">MCSWF Senior Enlisted Advisor</div></div>
+          <div class="card"><div class="rank">Major</div><b>Will Oblak</b><div class="role">MCDOG Director</div></div>
+          <div class="card"><div class="rank">Master Sergeant</div><b>Jeff Averette</b><div class="role">MCDOG Senior Enlisted Advisor</div></div>
         </div>
       </section>
 
@@ -542,10 +559,10 @@ html{scroll-behavior:smooth}
         <div class="sec-head">
           <div class="num">ARTICLE 03</div>
           <h2>Code of Conduct</h2>
-          <p class="sub">Marines selected to serve at MCSWF are expected to demonstrate professional and mature behavior at all times, on and off duty.</p>
+          <p class="sub">Marines selected to serve at MCDOG are expected to demonstrate professional and mature behavior at all times, on and off duty.</p>
         </div>
         <div class="prose">
-          <p>Marines are required to maintain law-abiding conduct in accordance with local, state, and federal laws, as well as the <span class="ref">UCMJ</span>, DoD regulations, Marine Corps policies, and MCSWF guidelines.</p>
+          <p>Marines are required to maintain law-abiding conduct in accordance with local, state, and federal laws, as well as the <span class="ref">UCMJ</span>, DoD regulations, Marine Corps policies, and MCDOG guidelines.</p>
         </div>
         <h4 class="min-h">All Marines are expected to:</h4>
         <ul class="list">
@@ -610,7 +627,7 @@ html{scroll-behavior:smooth}
 
         <h3 class="sub-h">Civilian attire explorer</h3>
         <div class="prose" style="margin-bottom:18px">
-          <p>Three levels of dress are generally accepted across the DoD. <strong>Daily attire at MCSWF is Business Casual unless directed otherwise.</strong> Regardless of level, clothing must be clean, well-fitted, and in good condition — torn, faded, or excessively worn clothing is prohibited.</p>
+          <p>Three levels of dress are generally accepted across the DoD. <strong>Daily attire at MCDOG is Business Casual unless directed otherwise.</strong> Regardless of level, clothing must be clean, well-fitted, and in good condition — torn, faded, or excessively worn clothing is prohibited.</p>
         </div>
         <div class="tabs" role="tablist" aria-label="Levels of dress">
           <button data-d="formal" role="tab" aria-selected="false">Formal</button>
@@ -651,7 +668,7 @@ html{scroll-behavior:smooth}
           <p class="sub">Being a software factory changes nothing about <span class="ref">MC PFT/CFT</span>.</p>
         </div>
         <div class="prose">
-          <p>Marines assigned to MCSWF must annually complete the Physical Fitness Test (PFT) or Partial PFT, and the Combat Fitness Test (CFT) or Partial CFT.</p>
+          <p>Marines assigned to MCDOG must annually complete the Physical Fitness Test (PFT) or Partial PFT, and the Combat Fitness Test (CFT) or Partial CFT.</p>
         </div>
 
         <h4 class="min-h">If you fail a test</h4>
@@ -708,7 +725,7 @@ html{scroll-behavior:smooth}
             <tbody>
               <tr><td class="num"><b>0830</b></td><td>Technical Accelerator members report to the senior Marine of their cohort. Also the accountability deadline for product teams on the day following a 72- or 96-hour liberty period.</td></tr>
               <tr><td class="num"><b>0845</b></td><td>The senior Marine of each product team reports daily accountability to the SEA. Accelerator cohort seniors consolidate anomalies and report cohort status by this time.</td></tr>
-              <tr><td class="num"><b>0930</b></td><td>Staff Function Leads and Team Leads ensure 100&#37; accountability to the MCSWF Operations Office.</td></tr>
+              <tr><td class="num"><b>0930</b></td><td>Staff Function Leads and Team Leads ensure 100&#37; accountability to the MCDOG Operations Office.</td></tr>
             </tbody>
           </table>
         </div>
@@ -724,7 +741,7 @@ html{scroll-behavior:smooth}
         <ul class="list">
           <li><strong>Competency.</strong> Proficiency is demonstrated through homework, practical exercises, written exams, and performance evaluations. <strong>Attendance in all classes and training activities is mandatory.</strong></li>
           <li><strong>Remediation.</strong> Score below 70 in any UT Technical Accelerator course and you undergo remedial training. A designated representative appointed by the SEA determines whether you are fit to graduate or proceed to the operational phase.</li>
-          <li><strong>Evaluation.</strong> Marines are evaluated on the <strong>&ldquo;Practice, People, Profession&rdquo;</strong> methodology, distinguishing technical skills, interpersonal abilities, decision-making, and adherence to MCSWF values.</li>
+          <li><strong>Evaluation.</strong> Marines are evaluated on the <strong>&ldquo;Practice, People, Profession&rdquo;</strong> methodology, distinguishing technical skills, interpersonal abilities, decision-making, and adherence to MCDOG values.</li>
         </ul>
 
         <h3 class="sub-h">Leave &amp; liberty</h3>
@@ -733,7 +750,7 @@ html{scroll-behavior:smooth}
           <p><strong>Leave will not be granted while a Marine is in student status</strong> — that is, while attending the Technical Accelerator and/or during the 1:1 SME pairing phase.</p>
         </div>
         <ul class="list" style="margin-top:16px">
-          <li><strong>Standard leave.</strong> Taken during block leave periods such as winter holidays and 4th of July, and all federal holidays, with MCSWF staff approval.</li>
+          <li><strong>Standard leave.</strong> Taken during block leave periods such as winter holidays and 4th of July, and all federal holidays, with MCDOG staff approval.</li>
           <li><strong>Case-by-case leave.</strong> Requests during the Technical Accelerator or 1:1 SME pairing are processed individually.</li>
         </ul>
         <div class="prose">
@@ -925,9 +942,9 @@ html{scroll-behavior:smooth}
         <h3 class="sub-h">Org Wide Battle Rhythms</h3>
         <ul class="list">
           <li><strong>Daily Standup</strong> — 0845, Mon-Fri, brief standup to discuss the day's work and any blockers. Attendance is required.</li>
-          <li><strong>Bi-weekly Director Update Briefings</strong> — every two weeks in place of Standup, org meets to update Director on team progress, Director briefs organizational updates and strategies.</li>
-          <li><strong>Monthly org offsite</strong> — the last Thursday of every month, the whole organization goes offsite for team building.</li>
-          <li><strong>Quarterly family events</strong> — every quarter we plan events open to family.</li>
+          <li><strong>Weekly Director Update Brief</strong> — Mondays at 1300, org meets to update Director on team progress, Director briefs organizational updates and strategies.</li>
+          <li><strong>Monthly Org Offsite</strong> — the last Thursday of every month, the whole organization goes offsite for team building.</li>
+          <li><strong>Quarterly Family Events</strong> — every quarter we plan events open to family.</li>
         </ul>
 
         <h3 class="sub-h">SWAG</h3>
@@ -957,7 +974,7 @@ html{scroll-behavior:smooth}
               <span class="step-n">2</span>
               <span class="step-t">Build and Submit the TAD CONOPS</span>
             </div>
-            <div class="step-d">Using the Mock DTS data and inputting the 5 Ws, the requesting Marine completes the <a href="https://docs.google.com/presentation/d/136nJO_3sc4iwKrC8aEpt7SB5CGoim9GE/edit?usp=sharing&amp;ouid=111499753562171945828&amp;rtpof=true&amp;sd=true" target="_blank" rel="noopener">MCSWF TAD CONOPS Template</a> and submits it to the Director NLT 30 calendar days before the travel start date.</div>
+            <div class="step-d">Using the Mock DTS data and inputting the 5 Ws, the requesting Marine completes the <a href="https://docs.google.com/presentation/d/136nJO_3sc4iwKrC8aEpt7SB5CGoim9GE/edit?usp=sharing&amp;ouid=111499753562171945828&amp;rtpof=true&amp;sd=true" target="_blank" rel="noopener">MCDOG TAD CONOPS Template</a> and submits it to the Director NLT 30 calendar days before the travel start date.</div>
           </div>
           <div class="step">
             <div class="step-head">
@@ -992,82 +1009,121 @@ html{scroll-behavior:smooth}
         <div class="sec-head">
           <div class="num">ARTICLE 11</div>
           <h2>Resources</h2>
-          <p class="sub">What to read, and what to work through before you arrive.</p>
+          <p class="sub">What to read, what to work through before you arrive, and where to go for everything else.</p>
         </div>
 
-        <h3 class="sub-h">Before you arrive</h3>
-        <h4 class="min-h">Start here</h4>
-        <div class="links">
-          <a href="https://cs50.harvard.edu/x/" target="_blank" rel="noopener"><b>CS50x</b><span>Harvard intro to computer science</span></a>
-          <a href="https://missing.csail.mit.edu/" target="_blank" rel="noopener"><b>MIT Missing Semester</b><span>Command line, Git, debugging, dev tools</span></a>
-          <a href="https://learngitbranching.js.org/" target="_blank" rel="noopener"><b>Learn Git Branching</b><span>Interactive Git practice</span></a>
-          <a href="https://roadmap.sh" target="_blank" rel="noopener"><b>roadmap.sh</b><span>Visual learning paths for technical careers</span></a>
+        <div class="tabs" role="tablist" aria-label="Resources">
+          <button data-r="discipline" role="tab" aria-selected="true">Discipline Resources</button>
+          <button data-r="general" role="tab" aria-selected="false">Resources</button>
         </div>
 
-        <h4 class="min-h">Pick <em>one</em> primary curriculum and work through it</h4>
-        <div class="links">
-          <a href="https://www.boot.dev/" target="_blank" rel="noopener"><b>Boot.dev</b><span>boot.dev</span></a>
-          <a href="https://www.theodinproject.com/" target="_blank" rel="noopener"><b>The Odin Project</b><span>theodinproject.com</span></a>
-          <a href="https://developer.mozilla.org/en-US/docs/Learn_web_development" target="_blank" rel="noopener"><b>MDN Web Development</b><span>developer.mozilla.org</span></a>
-          <a href="https://fullstackopen.com/en/" target="_blank" rel="noopener"><b>Full Stack Open</b><span>fullstackopen.com</span></a>
+        <!-- ---------- TAB 1: DISCIPLINE RESOURCES ---------- -->
+        <div class="panel" id="rp-discipline" role="tabpanel">
+          <h3 class="sub-h">Before you arrive</h3>
+          <h4 class="min-h">Start here</h4>
+          <div class="links">
+            <a href="https://cs50.harvard.edu/x/" target="_blank" rel="noopener"><b>CS50x</b><span>Harvard intro to computer science</span></a>
+            <a href="https://missing.csail.mit.edu/" target="_blank" rel="noopener"><b>MIT Missing Semester</b><span>Command line, Git, debugging, dev tools</span></a>
+            <a href="https://learngitbranching.js.org/" target="_blank" rel="noopener"><b>Learn Git Branching</b><span>Interactive Git practice</span></a>
+            <a href="https://roadmap.sh" target="_blank" rel="noopener"><b>roadmap.sh</b><span>Visual learning paths for technical careers</span></a>
+          </div>
+
+          <h4 class="min-h">Pick <em>one</em> primary curriculum and work through it</h4>
+          <div class="links">
+            <a href="https://www.boot.dev/" target="_blank" rel="noopener"><b>Boot.dev</b><span>boot.dev</span></a>
+            <a href="https://www.theodinproject.com/" target="_blank" rel="noopener"><b>The Odin Project</b><span>theodinproject.com</span></a>
+            <a href="https://developer.mozilla.org/en-US/docs/Learn_web_development" target="_blank" rel="noopener"><b>MDN Web Development</b><span>developer.mozilla.org</span></a>
+            <a href="https://fullstackopen.com/en/" target="_blank" rel="noopener"><b>Full Stack Open</b><span>fullstackopen.com</span></a>
+          </div>
+
+          <h4 class="min-h">Topics to become familiar with</h4>
+          <div class="tbl-scroll">
+            <table>
+              <tbody>
+                <tr><td>Python</td><td>JavaScript / TypeScript</td><td>React</td><td>Git</td></tr>
+                <tr><td>APIs</td><td>SQL</td><td>Testing</td><td>CI/CD</td></tr>
+                <tr><td>Docker</td><td>Linux</td><td>Basic cybersecurity</td><td>508 compliance</td></tr>
+              </tbody>
+            </table>
+          </div>
+
+          <h3 class="sub-h">Reading list</h3>
+          <h4 class="min-h">Business &amp; Agile Thinking</h4>
+          <div class="links">
+            <a href="https://www.amazon.com/dp/1091173265" target="_blank" rel="noopener"><b>Outcomes Over Output</b><span>Joshua Seiden</span></a>
+            <a href="https://www.amazon.com/dp/0307887898" target="_blank" rel="noopener"><b>The Lean Startup</b><span>Eric Ries</span></a>
+          </div>
+          <h4 class="min-h">Design Thinking</h4>
+          <div class="links">
+            <a href="https://www.amazon.com/dp/B0DJN673Z9" target="_blank" rel="noopener"><b>Just Enough Research</b><span>Erika Hall</span></a>
+            <a href="https://www.amazon.com/dp/B00E257T6C" target="_blank" rel="noopener"><b>The Design of Everyday Things</b><span>Donald Norman</span></a>
+            <a href="https://www.amazon.com/dp/0321767535" target="_blank" rel="noopener"><b>100 Things Every Designer Needs to Know About People</b><span>Susan M. Weinschenk</span></a>
+          </div>
+          <h4 class="min-h">Software Development</h4>
+          <div class="links">
+            <a href="https://www.amazon.com/dp/0321278658" target="_blank" rel="noopener"><b>Extreme Programming Explained</b><span>Kent Beck</span></a>
+            <a href="https://www.amazon.com/dp/B0DP5JDBPN" target="_blank" rel="noopener"><b>Everyday Information Architecture</b><span>Lisa Maria Martin</span></a>
+            <a href="https://studylib.net/doc/27095300/starting-out-with-python--5th-edition?p=2" target="_blank" rel="noopener"><b>Starting Out with Python, 5th ed.</b><span>Tony Gaddis &middot; course textbook</span></a>
+          </div>
         </div>
 
-        <h4 class="min-h">Topics to become familiar with</h4>
-        <div class="tbl-scroll">
-          <table>
-            <tbody>
-              <tr><td>Python</td><td>JavaScript / TypeScript</td><td>React</td><td>Git</td></tr>
-              <tr><td>APIs</td><td>SQL</td><td>Testing</td><td>CI/CD</td></tr>
-              <tr><td>Docker</td><td>Linux</td><td>Basic cybersecurity</td><td>508 compliance</td></tr>
-            </tbody>
-          </table>
-        </div>
-
-        <h3 class="sub-h">Reading list</h3>
-        <h4 class="min-h">Business &amp; agile thinking</h4>
-        <div class="links">
-          <a href="https://www.amazon.com/dp/1091173265" target="_blank" rel="noopener"><b>Outcomes Over Output</b><span>Joshua Seiden</span></a>
-          <a href="https://www.amazon.com/dp/0307887898" target="_blank" rel="noopener"><b>The Lean Startup</b><span>Eric Ries</span></a>
-        </div>
-        <h4 class="min-h">Design thinking</h4>
-        <div class="links">
-          <a href="https://www.amazon.com/dp/B0DJN673Z9" target="_blank" rel="noopener"><b>Just Enough Research</b><span>Erika Hall</span></a>
-          <a href="https://www.amazon.com/dp/B00E257T6C" target="_blank" rel="noopener"><b>The Design of Everyday Things</b><span>Donald Norman</span></a>
-          <a href="https://www.amazon.com/dp/0321767535" target="_blank" rel="noopener"><b>100 Things Every Designer Needs to Know About People</b><span>Susan M. Weinschenk</span></a>
-        </div>
-        <h4 class="min-h">Software development</h4>
-        <div class="links">
-          <a href="https://www.amazon.com/dp/0321278658" target="_blank" rel="noopener"><b>Extreme Programming Explained</b><span>Kent Beck</span></a>
-          <a href="https://www.amazon.com/dp/B0DP5JDBPN" target="_blank" rel="noopener"><b>Everyday Information Architecture</b><span>Lisa Maria Martin</span></a>
-          <a href="https://studylib.net/doc/27095300/starting-out-with-python--5th-edition?p=2" target="_blank" rel="noopener"><b>Starting Out with Python, 5th ed.</b><span>Tony Gaddis &middot; course textbook</span></a>
-        </div>
-
-        <h3 class="sub-h">Quick reference</h3>
-        <h4 class="min-h">Pay, benefits &amp; housing</h4>
-        <div class="links">
-          <a href="https://stay-marine.com/pay-benefits/bah" target="_blank" rel="noopener"><b>Basic Allowance for Housing</b><span>MCSWF zip: 78701</span></a>
-          <a href="https://crimegrade.org/violent-crime-austin-tx/" target="_blank" rel="noopener"><b>Housing research</b><span>Area crime data</span></a>
-          <a href="https://www.tricare.mil/" target="_blank" rel="noopener"><b>TRICARE</b><span>tricare.mil</span></a>
-        </div>
-        <h4 class="min-h">Family &amp; community</h4>
-        <div class="links">
-          <a href="https://militarychildcare.csd.disa.mil/mccf/ui/#/consumerUserRegistration/true" target="_blank" rel="noopener"><b>Child care</b><span>Request voucher, get a case manager</span></a>
-          <a href="https://faps.americasteamforchildcare.org//Default.aspx" target="_blank" rel="noopener"><b>Daycare voucher application</b><span>Submit voucher with daycare</span></a>
-          <a href="https://www.greatschools.org/texas/austin/#schools" target="_blank" rel="noopener"><b>Great Schools</b><span>Austin school ratings</span></a>
-          <a href="https://students.austincc.edu/military-families-center/" target="_blank" rel="noopener"><b>Military Families Center</b><span>Austin Community College</span></a>
-          <a href="https://www.vettix.org/" target="_blank" rel="noopener"><b>Vet Tix</b><span>vettix.org</span></a>
-        </div>
-        <h4 class="min-h">Texas &amp; Austin logistics</h4>
-        <div class="links">
-          <a href="https://www.txdmv.gov/motorists/for-our-troops" target="_blank" rel="noopener"><b>For Our Troops — TxDMV</b><span>Vehicle registration &amp; plates</span></a>
-          <a href="http://www.capmetro.org/plan/schedmap?route=550" target="_blank" rel="noopener"><b>CapMetro map</b><span>Route 550</span></a>
-          <a href="https://maps.app.goo.gl/9bsDvKXNMaGR9kha7" target="_blank" rel="noopener"><b>ID cards — Bldg 34 DEERS</b><span>2200 W 35th St, Austin, TX 78703</span></a>
-          <a href="https://maps.app.goo.gl/5yEgnF83unWxNGYT9" target="_blank" rel="noopener"><b>Townlake YMCA</b><span>Austin, TX</span></a>
-        </div>
-        <h4 class="min-h">MCSWF online</h4>
-        <div class="links">
-          <a href="https://www.information.marines.mil/Units/Marine-Corps-Software-Factory/" target="_blank" rel="noopener"><b>MCSWF website</b><span>information.marines.mil</span></a>
-          <a href="https://www.linkedin.com/company/marine-corps-software-factory" target="_blank" rel="noopener"><b>MCSWF on LinkedIn</b><span>linkedin.com</span></a>
+        <!-- ---------- TAB 2: RESOURCES ---------- -->
+        <div class="panel" id="rp-general" role="tabpanel" hidden>
+          <div class="drops">
+            <div class="drop">
+              <button class="drop-btn" aria-expanded="false" aria-controls="dr1">Pay, Benefits &amp; Housing<span class="drop-x">+</span></button>
+              <div class="drop-d" id="dr1" hidden>
+                <div class="links">
+                  <a href="https://stay-marine.com/pay-benefits/bah" target="_blank" rel="noopener"><b>Basic Allowance for Housing</b><span>MCDOG zip: 78701</span></a>
+                  <a href="https://crimegrade.org/violent-crime-austin-tx/" target="_blank" rel="noopener"><b>Housing research</b><span>Area crime data</span></a>
+                  <a href="https://www.tricare.mil/" target="_blank" rel="noopener"><b>TRICARE</b><span>tricare.mil</span></a>
+                </div>
+              </div>
+            </div>
+            <div class="drop">
+              <button class="drop-btn" aria-expanded="false" aria-controls="dr2">Family &amp; Community<span class="drop-x">+</span></button>
+              <div class="drop-d" id="dr2" hidden>
+                <div class="links">
+                  <a href="https://militarychildcare.csd.disa.mil/mccf/ui/#/consumerUserRegistration/true" target="_blank" rel="noopener"><b>Child care</b><span>Request voucher, get a case manager</span></a>
+                  <a href="https://faps.americasteamforchildcare.org//Default.aspx" target="_blank" rel="noopener"><b>Daycare voucher application</b><span>Submit voucher with daycare</span></a>
+                  <a href="https://www.greatschools.org/texas/austin/#schools" target="_blank" rel="noopener"><b>Great Schools</b><span>Austin school ratings</span></a>
+                  <a href="https://students.austincc.edu/military-families-center/" target="_blank" rel="noopener"><b>Military Families Center</b><span>Austin Community College</span></a>
+                  <a href="https://www.vettix.org/" target="_blank" rel="noopener"><b>Vet Tix</b><span>vettix.org</span></a>
+                </div>
+              </div>
+            </div>
+            <div class="drop">
+              <button class="drop-btn" aria-expanded="false" aria-controls="dr3">Texas &amp; Austin Logistics<span class="drop-x">+</span></button>
+              <div class="drop-d" id="dr3" hidden>
+                <div class="links">
+                  <a href="https://www.txdmv.gov/motorists/for-our-troops" target="_blank" rel="noopener"><b>For Our Troops — TxDMV</b><span>Vehicle registration &amp; plates</span></a>
+                  <a href="http://www.capmetro.org/plan/schedmap?route=550" target="_blank" rel="noopener"><b>CapMetro map</b><span>Route 550</span></a>
+                  <a href="https://maps.app.goo.gl/9bsDvKXNMaGR9kha7" target="_blank" rel="noopener"><b>ID cards — Bldg 34 DEERS</b><span>2200 W 35th St, Austin, TX 78703</span></a>
+                  <a href="https://maps.app.goo.gl/5yEgnF83unWxNGYT9" target="_blank" rel="noopener"><b>Townlake YMCA</b><span>Austin, TX</span></a>
+                </div>
+              </div>
+            </div>
+            <div class="drop">
+              <button class="drop-btn" aria-expanded="false" aria-controls="dr4">Austin Area Info / Livelihood<span class="drop-x">+</span></button>
+              <div class="drop-d" id="dr4" hidden>
+                <div class="links">
+                  <a href="https://www.austintexas.gov/" target="_blank" rel="noopener"><b>City of Austin</b><span>austintexas.gov</span></a>
+                  <a href="https://austinenergy.com/start-stop-move" target="_blank" rel="noopener"><b>Austin Energy</b><span>Start or stop utility service</span></a>
+                  <a href="https://www.austintexas.org/" target="_blank" rel="noopener"><b>Visit Austin</b><span>Events, food, things to do</span></a>
+                  <a href="https://library.austintexas.gov/" target="_blank" rel="noopener"><b>Austin Public Library</b><span>library.austintexas.gov</span></a>
+                </div>
+              </div>
+            </div>
+            <div class="drop">
+              <button class="drop-btn" aria-expanded="false" aria-controls="dr5">MCDOG Online<span class="drop-x">+</span></button>
+              <div class="drop-d" id="dr5" hidden>
+                <div class="links">
+                  <a href="https://www.information.marines.mil/Units/Marine-Corps-Software-Factory/" target="_blank" rel="noopener"><b>MCDOG website</b><span>information.marines.mil</span></a>
+                  <a href="https://www.linkedin.com/company/marine-corps-software-factory" target="_blank" rel="noopener"><b>MCDOG on LinkedIn</b><span>linkedin.com</span></a>
+                </div>
+              </div>
+            </div>
+          </div>
         </div>
       </section>
 
@@ -1085,9 +1141,14 @@ html{scroll-behavior:smooth}
             <a href="tel:+12679727299">(267) 972-7299</a>
           </div>
           <div class="card">
-            <div class="rank">Major</div><b>Will Oblak</b><div class="role">MCSWF Director</div>
+            <div class="rank">Major</div><b>Will Oblak</b><div class="role">MCDOG Director</div>
             <a href="mailto:william.t.oblak.mil@usmc.mil">william.t.oblak.mil@usmc.mil</a>
             <a href="tel:+16128039726">(612) 803-9726</a>
+          </div>
+          <div class="card">
+            <div class="rank">Captain</div><b>Carlos Arrieta</b><div class="role">Portfolio Manager</div>
+            <a href="mailto:carlos.h.arrieta.mil@usmc.mil">carlos.h.arrieta.mil@usmc.mil</a>
+            <a href="tel:+19546689113">(954) 668-9113</a>
           </div>
           <div class="card">
             <div class="rank">Master Sergeant</div><b>Jeff Averette</b><div class="role">Senior Enlisted Advisor</div>
@@ -1131,7 +1192,7 @@ html{scroll-behavior:smooth}
         <div class="motto">By Marines, For Marines</div>
         <div class="meta">
           Member Standards Handbook &middot; Rev. 20 February 2025<br>
-          Deputy Commandant for Information &middot; Marine Corps Software Factory
+          Deputy Commandant for Information &middot; Marine Corps Digital Operation Group
         </div>
       </footer>
 
@@ -1157,8 +1218,8 @@ const SECTIONS = [
   {id:"advanced",   n:"08", t:"Advanced training", k:"product manager designer pm ux ui visual design research figma tailwind accessibility 508 wcag ethics jobs to be done story mapping roadmap"},
   {id:"onsite",     n:"09", t:"Onsite & logistics", k:"innovation tower parking garage gym badge swag offsite austin red river"},
   {id:"tad",        n:"10", t:"Temporary duty",  k:"tad dts conops travel sharepoint tracker director approval"},
-  {id:"resources",  n:"11", t:"Resources",       k:"books reading cs50 odin boot.dev bah housing childcare schools links tricare capmetro"},
-  {id:"directory",  n:"12", t:"Directory",       k:"contacts phone email ortiz oblak averette slone references mco far"}
+  {id:"resources",  n:"11", t:"Resources",       k:"books reading cs50 odin boot.dev discipline resources bah pay benefits housing childcare schools family community texas austin area info livelihood utilities tricare capmetro mcdog online linkedin"},
+  {id:"directory",  n:"12", t:"Directory",       k:"contacts phone email ortiz oblak arrieta averette proffitt sherlund slone references mco far"}
 ];
 
 const CONTRACTOR = {
@@ -1190,7 +1251,7 @@ const DRESS = {
     f:["Dress","Slacks or conservative skirt","Button-up blouse or equivalent","Blazer or suit coat","Conservative dress shoes complementary to the attire","Belt, stockings or socks as necessary","Fleece or non-military all-weather jacket optional","Conservative jewelry complementary to the attire","A handbag that complements the attire, where suitable"]
   },
   business:{
-    lede:"Less formal, yet still a professional appearance. This is the MCSWF default for day-to-day work unless you are directed otherwise.",
+    lede:"Less formal, yet still a professional appearance. This is the MCDOG default for day-to-day work unless you are directed otherwise.",
     m:["Slacks","Jeans, with no holes or tears","Button-up shirt with collar","Shoes complementary to the attire","Belt and socks complementary to the attire","Ties may be worn if required","Fleece or non-military all-weather jacket optional","Hats will not be worn"],
     f:["Slacks, conservative skirt, or dress","Button-up blouse or equivalent","Conservative dress shoes complementary to the attire","Belt, stockings or socks as necessary","Fleece or non-military all-weather jacket optional","Jewelry that is conservative and within <span class='ref'>MCO 1020.34H</span>","A handbag that complements the attire, where suitable"]
   },
@@ -1302,6 +1363,28 @@ document.querySelectorAll('[data-d]').forEach(b => {
   });
 });
 paintDress('business');
+
+/* ============ RESOURCES TABS + DROPDOWNS ============ */
+/* Content lives in src/sections/12-resources.html; this only toggles visibility. */
+document.querySelectorAll('[data-r]').forEach(btn => {
+  btn.addEventListener('click', () => {
+    document.querySelectorAll('[data-r]').forEach(b => {
+      const on = b === btn;
+      b.setAttribute('aria-selected', String(on));
+      const panel = document.getElementById('rp-' + b.dataset.r);
+      if (panel) panel.hidden = !on;
+    });
+  });
+});
+
+document.querySelectorAll('.drop-btn').forEach(btn => {
+  btn.addEventListener('click', () => {
+    const drop = btn.closest('.drop'), body = drop.querySelector('.drop-d');
+    const open = drop.classList.toggle('open');
+    body.hidden = !open;
+    btn.setAttribute('aria-expanded', String(open));
+  });
+});
 
 /* ============ RETURN TO TOP ============ */
 (function toTop(){

@@ -1,4 +1,4 @@
-"""Static-site build for the MCSWF handbook.
+"""Static-site build for the MCDOG handbook.
 
     python3 build-site.py        # build dist/ from mcswf-site.html
 

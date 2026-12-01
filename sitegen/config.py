@@ -30,7 +30,7 @@ ASSETS = [ROOT / "seal.png"]
 LANG = "en"
 
 DESCRIPTION = (
-    "Member Standards Handbook for the U.S. Marine Corps Software Factory - "
+    "Member Standards Handbook for the U.S. Marine Corps Digital Operation Group - "
     "standards, training tracks, and check-in for new members."
 )
 
