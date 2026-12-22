@@ -14,7 +14,7 @@
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Oswald:wght@300;400;500;600&family=IBM+Plex+Sans:ital,wght@0,400;0,500;0,600;1,400&family=IBM+Plex+Mono:wght@400;500;600&display=swap">
 
 <style>
-/* ============ TOKENS ============ */
+/* /* ============ TOKENS ============ */
 :root{
   --paper:#E9EAE3;
   --surface:#F5F6F1;
@@ -37,6 +37,8 @@
   --f-display:"Oswald","Haettenschweiler","Arial Narrow",sans-serif;
   --f-body:"IBM Plex Sans","Helvetica Neue",Arial,sans-serif;
   --f-mono:"IBM Plex Mono","SFMono-Regular",Menlo,monospace;
+
+  --phase-a:#3C5139; --phase-b:#7E6526; --phase-c:#8E2626; --phase-label:#D9C071;
 
   --rail:266px;
   --measure:68ch;
@@ -285,6 +287,46 @@ h4.min-h{font-family:var(--f-body);font-size:17px;font-weight:600;letter-spacing
 }
 .step-d{padding:0 18px 18px 76px;color:var(--ink-2);font-size:15.5px}
 
+/* ============ TRAINING PHASES ============ */
+.phases{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin-top:6px}
+.phase{display:flex;flex-direction:column;border:1px solid var(--rule);background:var(--surface)}
+.phase-head{background:var(--ph);color:#fff;padding:14px 16px}
+.phase-head h3{font-size:17px;font-weight:600;letter-spacing:.04em;text-transform:uppercase;color:#fff}
+.phase-when{font-family:var(--f-mono);font-size:11px;letter-spacing:.06em;color:#fff;opacity:.88;margin-top:7px}
+.phase-kind{font-family:var(--f-mono);font-size:11px;letter-spacing:.06em;color:#fff;opacity:.88;margin-top:2px}
+
+.ph-list{list-style:none;margin:0;padding:16px;display:flex;flex-direction:column;gap:13px;flex:1}
+.ph-list li{position:relative;padding-left:21px}
+.ph-list li::before{
+  content:"";position:absolute;left:2px;top:.62em;width:6px;height:2px;background:var(--brass)
+}
+.ph-list.num{counter-reset:ph}
+.ph-list.num li{counter-increment:ph}
+.ph-list.num li::before{
+  content:counter(ph);left:0;top:0;width:auto;height:auto;background:none;
+  font-family:var(--f-mono);font-size:12px;font-weight:600;color:var(--ph)
+}
+.ph-list b{display:block;font-size:15px;font-weight:600;color:var(--ink);line-height:1.35}
+.ph-list span{display:block;font-size:13.5px;color:var(--ink-2);margin-top:3px;line-height:1.45}
+
+.phase-out{margin:0 16px 16px;padding:12px 14px;border:1px solid var(--ph);font-size:13.5px;color:var(--ink-2)}
+.phase-out b{color:var(--ink);font-weight:600}
+
+.phase-sum{
+  margin-top:16px;padding:14px 18px;background:var(--phase-a);color:#fff;font-size:15px
+}
+.phase-sum b{
+  font-family:var(--f-mono);font-size:12px;font-weight:600;letter-spacing:.12em;
+  text-transform:uppercase;color:var(--phase-label);margin-right:8px
+}
+
+/* placeholder for content the Marine Corps has not issued yet */
+.tbd{border:1px dashed var(--rule);padding:16px 18px;color:var(--ink-2)}
+.tbd-tag{
+  font-family:var(--f-mono);font-size:10.5px;font-weight:600;letter-spacing:.14em;
+  text-transform:uppercase;color:var(--brass);margin-bottom:6px
+}
+
 /* ============ DROPDOWN CATEGORIES ============ */
 .drops{display:flex;flex-direction:column;border:1px solid var(--rule)}
 .drop{border-bottom:1px solid var(--rule)}
@@ -419,6 +461,7 @@ td.num{font-family:var(--f-mono);font-variant-numeric:tabular-nums;white-space:n
   }
   .drawer.open{display:block}
   .drawer .rail-nav{padding:0;gap:0}
+  .phases{grid-template-columns:1fr}
   .split{grid-template-columns:1fr}
   .split > div:first-child{border-right:0;border-bottom:1px solid var(--rule)}
   .step-head{grid-template-columns:34px 1fr;gap:11px;padding:13px 14px}
@@ -434,7 +477,7 @@ td.num{font-family:var(--f-mono);font-variant-numeric:tabular-nums;white-space:n
 @media (prefers-reduced-motion:reduce){
   *{transition:none!important;animation:none!important;scroll-behavior:auto!important}
 }
-html{scroll-behavior:smooth}
+html{scroll-behavior:smooth} */
 </style>
 <style>
   /* Supplied by the Artifact runtime when published there; needed when self-hosted. */
@@ -758,65 +801,92 @@ html{scroll-behavior:smooth}
         </div>
       </section>
 
-      <!-- ===== 07 TRACKS ===== -->
+      <!-- ===== 07 TRAINING TRACK ===== -->
       <section id="tracks">
         <div class="sec-head">
           <div class="num">ARTICLE 07</div>
-          <h2>Training track</h2>
-          <p class="sub">Every Marine trains on the Software Engineer track in the University of Texas Technical Accelerator.</p>
-        </div>
-        <div class="prose">
-          <p>Prepares you for a Software Engineer seat on a balanced product team — designing a product from an engineering perspective and programming the solution.</p>
+          <h2>Training detail by phase</h2>
+          <p class="sub">Twelve months in three phases. Four months of foundations, two months on the Marine Corps' platforms, six months building real solutions under a mentor.</p>
         </div>
 
-        <h4 class="min-h">What you will work in</h4>
-        <div class="chips">
-          <span class="ref">CLI</span><span class="ref">Pair programming</span><span class="ref">Java fundamentals</span><span class="ref">Object-oriented programming</span><span class="ref">Test-driven development</span><span class="ref">Databases</span><span class="ref">JavaScript fundamentals</span><span class="ref">Asynchronous code</span><span class="ref">HTML &amp; CSS</span><span class="ref">React</span><span class="ref">Agile</span><span class="ref">Docker</span><span class="ref">Deployment</span><span class="ref">Evolutionary architecture</span><span class="ref">Containerizing applications</span><span class="ref">Manual &amp; automatic scaling</span><span class="ref">Liveness probes</span><span class="ref">CI/CD</span>
+        <div class="phases">
+
+          <!-- ---------- PHASE 1 ---------- -->
+          <div class="phase" style="--ph:var(--phase-a)">
+            <div class="phase-head">
+              <h3>AI Systems Accelerator</h3>
+              <div class="phase-when">Months 0&ndash;4 &middot; University of Texas</div>
+              <div class="phase-kind">Foundational Training</div>
+            </div>
+            <ul class="ph-list num">
+              <li><b>Problem and Outcome</b><span>Mission framing; acceptance criteria written into the prompt</span></li>
+              <li><b>Systems Architecture</b><span>Components, interfaces, state; read a system before changing it</span></li>
+              <li><b>Data</b><span>Schemas, provenance, quality; what a tactical feed contains</span></li>
+              <li><b>Platform and Environment</b><span>NIPR/SIPR; DDIL; offline-first and sync</span></li>
+              <li><b>Security and Accreditation</b><span>CAC/PIV, secrets, supply chain, RMF thinking</span></li>
+              <li><b>AI Foundations</b><span>When not to use AI; model choice; context engineering; guardrails</span></li>
+              <li><b>Verification and Evidence</b><span>Test first; evaluating probabilistic components</span></li>
+              <li><b>Human-System Design</b><span>UI/UX foundations; workflows a Marine can execute under stress</span></li>
+              <li><b>Delivery and Sustainment</b><span>CI/CD; milestones to Sustainable; sunset</span></li>
+            </ul>
+            <div class="phase-out">
+              <b>Governing principle: Extreme Ownership.</b> Anything a Marine presents is in the Marine's name.
+            </div>
+          </div>
+
+          <!-- ---------- PHASE 2 ---------- -->
+          <div class="phase" style="--ph:var(--phase-b)">
+            <div class="phase-head">
+              <h3>Digital Weapon Systems Bridging</h3>
+              <div class="phase-when">Months 4&ndash;6 &middot; DOG, Austin &middot; MOS awarded</div>
+              <div class="phase-kind">Finishing &amp; Systems Training</div>
+            </div>
+            <ul class="ph-list">
+              <li><b>Software Development Lifecycle</b><span>Scoping, discovery, iterations; First Testable to Sustainable (FOC)</span></li>
+              <li><b>Maven Smart System / Foundry</b><span>Data integration, analytics, AI-enabled decision support</span></li>
+              <li><b>Android tablets (MAGTAB)</b><span>Tactical computing at the edge</span></li>
+              <li><b>TAK</b><span>Situational awareness, plugins, device constraints</span></li>
+              <li><b>MS Power Platform</b><span>Low-code automation and apps; standards for building them</span></li>
+              <li><b>Orion (DevSecOps)</b><span>Accredited pipeline for custom applications; ATO by design</span></li>
+              <li><b>Classified environment</b><span>SIPR development practice and handling</span></li>
+              <li><b>Cyber off-ramp</b><span>Cyber-track Marines to MARFORCYBER at month 6 with the MOS</span></li>
+            </ul>
+            <div class="phase-out">
+              <b>Output:</b> a Marine who can be handed a platform and a problem. Not yet one who has finished one.
+            </div>
+          </div>
+
+          <!-- ---------- PHASE 3 ---------- -->
+          <div class="phase" style="--ph:var(--phase-c)">
+            <div class="phase-head">
+              <h3>Applied JQR</h3>
+              <div class="phase-when">Months 6&ndash;12 &middot; DOG detachment, Austin</div>
+              <div class="phase-kind">JQR</div>
+            </div>
+            <ul class="ph-list">
+              <li><b>2&ndash;3 complete solutions</b><span>Each through the entire SDLC, for a real MEF or Service customer</span></li>
+              <li><b>1:1 pairing</b><span>Paired with a DOG expert; the mentor is the reviewer, not the author</span></li>
+              <li><b>Skills tracked</b><span>Rated across the nine dimensions; qualification is evidence-based</span></li>
+              <li><b>Standing instructions</b><span>Marines maintain their own AI instruction files; test-first enforced</span></li>
+              <li><b>Platform reps</b><span>Repetition on MSS, Orion, Power Platform with the reachback team</span></li>
+              <li><b>Team habits</b><span>Backlog, prioritization against METs, handoff and sustainment</span></li>
+            </ul>
+            <div class="phase-out">
+              <b>Output:</b> a Marine who has fielded solutions and can do so unsupervised on a MEF team. The phase a six-month pipeline removes.
+            </div>
+          </div>
+
         </div>
 
-        <h4 class="min-h">Security topics covered</h4>
-        <div class="chips">
-          <span class="ref">Injection</span><span class="ref">Broken authentication</span><span class="ref">Sensitive data exposure</span><span class="ref">Security misconfiguration</span><span class="ref">Cross-site scripting (XSS)</span><span class="ref">Insecure deserialization</span><span class="ref">Components with known vulnerabilities</span>
-        </div>
-
-        <h3 class="sub-h">Modules</h3>
-        <div class="tbl-scroll">
-          <table><tbody>
-            <tr><td style="width:210px"><b>Database design &amp; management</b></td><td>The relational model and SQL; OLTP systems compared to distributed DBMS and data warehousing; web databases; Oracle DBMS in lectures and labs.</td></tr>
-            <tr><td><b>Object-oriented programming with Java</b></td><td>Writing, testing and debugging intermediate OO programs; data models and schemas; prototypes; subsystems and interfaces; unit testing and integration; defining system and software requirements.</td></tr>
-            <tr><td><b>Advanced web authoring</b></td><td>Perl scripts, CGI, database interaction and ASP; progressively complex sites in HTML, CSS, JavaScript, PHP and MySQL; ASP.NET caching, web services and configuration.</td></tr>
-            <tr><td><b>HTML, CSS &amp; JavaScript</b></td><td>HTML, XHTML, DHTML, CSS and JavaScript; data types; hyperlinks, images, lists, tables and forms; debugging; control structures; arrays and the DOM.</td></tr>
-            <tr><td><b>Project management</b></td><td>Best practices, objectives, processes, tools and techniques; managing integration, scope, time, cost and quality; risk and procurement; analyzing real project cases.</td></tr>
-          </tbody></table>
+        <div class="phase-sum">
+          <b>Twelve months</b> &mdash; Months 0&ndash;6 make a platform user. Months 6&ndash;12 make a builder. The MEFs need the builder.
         </div>
 
         <h3 class="sub-h">Assessment &amp; grading</h3>
-        <div class="tbl-scroll">
-          <table>
-            <thead><tr><th>Component</th><th style="width:92px;text-align:right">Points</th></tr></thead>
-            <tbody>
-              <tr><td><b>Exams (3, including a final)</b></td><td class="num" style="text-align:right">200</td></tr>
-              <tr><td><b>Quizzes / practice assignments</b></td><td class="num" style="text-align:right">100</td></tr>
-              <tr><td><b>Lab assignments</b></td><td class="num" style="text-align:right">100</td></tr>
-              <tr><td><b>Development project — Loan Calculator</b></td><td class="num" style="text-align:right">100</td></tr>
-              <tr><td><b>Total</b></td><td class="num" style="text-align:right"><b>500</b></td></tr>
-            </tbody>
-          </table>
+        <div class="tbd">
+          <div class="tbd-tag">TBD</div>
+          <p>Assessment and grading for the University of Texas phase have not been issued yet. This section will be filled in once the curriculum detail is released.</p>
         </div>
-        <div class="tbl-scroll" style="margin-top:14px">
-          <table>
-            <thead><tr><th>Grade</th><th>Percentage</th></tr></thead>
-            <tbody>
-              <tr><td><b>A</b></td><td class="num">90&ndash;100%</td></tr>
-              <tr><td><b>B</b></td><td class="num">80&ndash;89%</td></tr>
-              <tr><td><b>C</b></td><td class="num">70&ndash;79%</td></tr>
-              <tr><td><b>D</b></td><td class="num">60&ndash;69%</td></tr>
-              <tr><td><b>F</b></td><td class="num">59% and below</td></tr>
-            </tbody>
-          </table>
-        </div>
-
-        <div class="note" style="margin-top:16px">Development Fridays: you build a Loan Calculator across the term. Textbook is <em>Starting Out with Python</em> (Gaddis, 5th ed.), available through Blackboard.</div>
 
         <h3 class="sub-h">Course policies</h3>
         <ul class="list">
@@ -827,9 +897,10 @@ html{scroll-behavior:smooth}
           <li><strong>Scholastic integrity.</strong> Plagiarism or any form of cheating results in a grade of F.</li>
         </ul>
 
-        <h4 class="min-h">Instructional method</h4>
-        <div class="prose">
-          <p>The course splits evenly between lectures and labs — half the class learning theory, half applying it. Coursework is supported via Blackboard, where you access slide decks, assignments, and grades.</p>
+        <h3 class="sub-h">Instructional method</h3>
+        <div class="tbd">
+          <div class="tbd-tag">TBD</div>
+          <p>The instructional method for the University of Texas phase has not been issued yet.</p>
         </div>
       </section>
 
@@ -1214,7 +1285,7 @@ const SECTIONS = [
   {id:"appearance", n:"04", t:"Appearance",      k:"uniform marpat mccuu dress civilian attire formal business casual roughs grooming hoodie"},
   {id:"fitness",    n:"05", t:"Fitness & Medical", k:"pft cft ppft pcft tricare mctims separation bcp map medical readiness"},
   {id:"discipline", n:"06", t:"Discipline & Academics", k:"accountability leave liberty dismissal release remediation 0830 0845 0930 absenteeism"},
-  {id:"tracks",     n:"07", t:"Training track",  k:"sde software engineer java react curriculum grading exams accelerator"},
+  {id:"tracks",     n:"07", t:"Training track",  k:"phases ai systems accelerator university of texas digital weapon systems bridging applied jqr mos maven smart system foundry magtab tak power platform orion devsecops sipr cyber off-ramp mef sdlc curriculum timeline months"},
   {id:"advanced",   n:"08", t:"Advanced training", k:"product manager designer pm ux ui visual design research figma tailwind accessibility 508 wcag ethics jobs to be done story mapping roadmap"},
   {id:"onsite",     n:"09", t:"Onsite & logistics", k:"innovation tower parking garage gym badge swag offsite austin red river"},
   {id:"tad",        n:"10", t:"Temporary duty",  k:"tad dts conops travel sharepoint tracker director approval"},

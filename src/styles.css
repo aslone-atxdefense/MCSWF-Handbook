@@ -22,6 +22,8 @@
   --f-body:"IBM Plex Sans","Helvetica Neue",Arial,sans-serif;
   --f-mono:"IBM Plex Mono","SFMono-Regular",Menlo,monospace;
 
+  --phase-a:#3C5139; --phase-b:#7E6526; --phase-c:#8E2626; --phase-label:#D9C071;
+
   --rail:266px;
   --measure:68ch;
 }
@@ -269,6 +271,46 @@ h4.min-h{font-family:var(--f-body);font-size:17px;font-weight:600;letter-spacing
 }
 .step-d{padding:0 18px 18px 76px;color:var(--ink-2);font-size:15.5px}
 
+/* ============ TRAINING PHASES ============ */
+.phases{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin-top:6px}
+.phase{display:flex;flex-direction:column;border:1px solid var(--rule);background:var(--surface)}
+.phase-head{background:var(--ph);color:#fff;padding:14px 16px}
+.phase-head h3{font-size:17px;font-weight:600;letter-spacing:.04em;text-transform:uppercase;color:#fff}
+.phase-when{font-family:var(--f-mono);font-size:11px;letter-spacing:.06em;color:#fff;opacity:.88;margin-top:7px}
+.phase-kind{font-family:var(--f-mono);font-size:11px;letter-spacing:.06em;color:#fff;opacity:.88;margin-top:2px}
+
+.ph-list{list-style:none;margin:0;padding:16px;display:flex;flex-direction:column;gap:13px;flex:1}
+.ph-list li{position:relative;padding-left:21px}
+.ph-list li::before{
+  content:"";position:absolute;left:2px;top:.62em;width:6px;height:2px;background:var(--brass)
+}
+.ph-list.num{counter-reset:ph}
+.ph-list.num li{counter-increment:ph}
+.ph-list.num li::before{
+  content:counter(ph);left:0;top:0;width:auto;height:auto;background:none;
+  font-family:var(--f-mono);font-size:12px;font-weight:600;color:var(--ph)
+}
+.ph-list b{display:block;font-size:15px;font-weight:600;color:var(--ink);line-height:1.35}
+.ph-list span{display:block;font-size:13.5px;color:var(--ink-2);margin-top:3px;line-height:1.45}
+
+.phase-out{margin:0 16px 16px;padding:12px 14px;border:1px solid var(--ph);font-size:13.5px;color:var(--ink-2)}
+.phase-out b{color:var(--ink);font-weight:600}
+
+.phase-sum{
+  margin-top:16px;padding:14px 18px;background:var(--phase-a);color:#fff;font-size:15px
+}
+.phase-sum b{
+  font-family:var(--f-mono);font-size:12px;font-weight:600;letter-spacing:.12em;
+  text-transform:uppercase;color:var(--phase-label);margin-right:8px
+}
+
+/* placeholder for content the Marine Corps has not issued yet */
+.tbd{border:1px dashed var(--rule);padding:16px 18px;color:var(--ink-2)}
+.tbd-tag{
+  font-family:var(--f-mono);font-size:10.5px;font-weight:600;letter-spacing:.14em;
+  text-transform:uppercase;color:var(--brass);margin-bottom:6px
+}
+
 /* ============ DROPDOWN CATEGORIES ============ */
 .drops{display:flex;flex-direction:column;border:1px solid var(--rule)}
 .drop{border-bottom:1px solid var(--rule)}
@@ -403,6 +445,7 @@ td.num{font-family:var(--f-mono);font-variant-numeric:tabular-nums;white-space:n
   }
   .drawer.open{display:block}
   .drawer .rail-nav{padding:0;gap:0}
+  .phases{grid-template-columns:1fr}
   .split{grid-template-columns:1fr}
   .split > div:first-child{border-right:0;border-bottom:1px solid var(--rule)}
   .step-head{grid-template-columns:34px 1fr;gap:11px;padding:13px 14px}
