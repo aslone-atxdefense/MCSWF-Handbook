@@ -10,7 +10,7 @@ const SECTIONS = [
   {id:"advanced",   n:"08", t:"Advanced training", k:"product manager designer pm ux ui visual design research figma tailwind accessibility 508 wcag ethics jobs to be done story mapping roadmap"},
   {id:"onsite",     n:"09", t:"Onsite & logistics", k:"innovation tower parking garage gym badge swag offsite austin red river"},
   {id:"tad",        n:"10", t:"Temporary duty",  k:"tad dts conops travel sharepoint tracker director approval"},
-  {id:"resources",  n:"11", t:"Resources",       k:"books reading cs50 odin boot.dev discipline resources bah pay benefits housing childcare schools family community texas austin area info livelihood utilities tricare capmetro mcdog online linkedin"},
+  {id:"resources",  n:"11", t:"Resources",       k:"books reading cs50 odin boot.dev discipline resources pay benefits bah tricare dental housing neighborhoods rent apartment utilities property tax family schools daycare childcare community meetup ymca vet tix new to austin txdmv deers id card capmetro ymca library visit austin mcdog online linkedin"},
   {id:"directory",  n:"12", t:"Directory",       k:"contacts phone email ortiz oblak arrieta averette proffitt sherlund slone references mco far"}
 ];
 
@@ -156,7 +156,7 @@ document.querySelectorAll('[data-d]').forEach(b => {
 });
 paintDress('business');
 
-/* ============ RESOURCES TABS + DROPDOWNS ============ */
+/* ============ RESOURCES TABS ============ */
 /* Content lives in src/sections/12-resources.html; this only toggles visibility. */
 document.querySelectorAll('[data-r]').forEach(btn => {
   btn.addEventListener('click', () => {
@@ -166,15 +166,6 @@ document.querySelectorAll('[data-r]').forEach(btn => {
       const panel = document.getElementById('rp-' + b.dataset.r);
       if (panel) panel.hidden = !on;
     });
-  });
-});
-
-document.querySelectorAll('.drop-btn').forEach(btn => {
-  btn.addEventListener('click', () => {
-    const drop = btn.closest('.drop'), body = drop.querySelector('.drop-d');
-    const open = drop.classList.toggle('open');
-    body.hidden = !open;
-    btn.setAttribute('aria-expanded', String(open));
   });
 });
 

@@ -327,23 +327,6 @@ h4.min-h{font-family:var(--f-body);font-size:17px;font-weight:600;letter-spacing
   text-transform:uppercase;color:var(--brass);margin-bottom:6px
 }
 
-/* ============ DROPDOWN CATEGORIES ============ */
-.drops{display:flex;flex-direction:column;border:1px solid var(--rule)}
-.drop{border-bottom:1px solid var(--rule)}
-.drop:last-child{border-bottom:0}
-.drop-btn{
-  width:100%;display:flex;align-items:center;justify-content:space-between;gap:14px;
-  background:none;border:0;padding:14px 18px;cursor:pointer;text-align:left;color:var(--ink);
-  font-family:var(--f-display);font-size:16.5px;font-weight:500;
-  letter-spacing:.045em;text-transform:uppercase
-}
-.drop-btn:hover{background:var(--surface-2)}
-.drop-x{font-family:var(--f-mono);font-size:16px;color:var(--ink-3);transition:transform .2s ease;flex:none}
-.drop.open .drop-x{transform:rotate(45deg)}
-.drop-d{padding:0 18px 16px}
-.drop-d[hidden]{display:none}
-.drop-d .links{border-top:0;margin-bottom:0}
-
 /* ============ TABLES ============ */
 .tbl-scroll{overflow-x:auto;border:1px solid var(--rule)}
 table{width:100%;border-collapse:collapse;font-size:14px}
@@ -999,7 +982,7 @@ html{scroll-behavior:smooth} */
 
         <h3 class="sub-h">Badge access</h3>
         <ul class="list">
-          <li><strong>Your badge is issued on your first day.</strong></li>
+          <li>Your badge is issued on your first day.</li>
           <li>It grants access to the parking garage, the gym on the B1 level of the garage, and the office space on the 5th floor, Suite 540.</li>
         </ul>
 
@@ -1085,7 +1068,12 @@ html{scroll-behavior:smooth} */
 
         <div class="tabs" role="tablist" aria-label="Resources">
           <button data-r="discipline" role="tab" aria-selected="true">Discipline Resources</button>
-          <button data-r="general" role="tab" aria-selected="false">Resources</button>
+          <button data-r="pay" role="tab" aria-selected="false">Pay and Benefits</button>
+          <button data-r="housing" role="tab" aria-selected="false">Austin Housing / Area Guide</button>
+          <button data-r="family" role="tab" aria-selected="false">Family and Schools</button>
+          <button data-r="community" role="tab" aria-selected="false">Community / Get Connected</button>
+          <button data-r="newcomer" role="tab" aria-selected="false">New to Austin</button>
+          <button data-r="mcdog" role="tab" aria-selected="false">MCDOG</button>
         </div>
 
         <!-- ---------- TAB 1: DISCIPLINE RESOURCES ---------- -->
@@ -1138,64 +1126,89 @@ html{scroll-behavior:smooth} */
           </div>
         </div>
 
-        <!-- ---------- TAB 2: RESOURCES ---------- -->
-        <div class="panel" id="rp-general" role="tabpanel" hidden>
-          <div class="drops">
-            <div class="drop">
-              <button class="drop-btn" aria-expanded="false" aria-controls="dr1">Pay, Benefits &amp; Housing<span class="drop-x">+</span></button>
-              <div class="drop-d" id="dr1" hidden>
-                <div class="links">
-                  <a href="https://stay-marine.com/pay-benefits/bah" target="_blank" rel="noopener"><b>Basic Allowance for Housing</b><span>MCDOG zip: 78701</span></a>
-                  <a href="https://crimegrade.org/violent-crime-austin-tx/" target="_blank" rel="noopener"><b>Housing research</b><span>Area crime data</span></a>
-                  <a href="https://www.tricare.mil/" target="_blank" rel="noopener"><b>TRICARE</b><span>tricare.mil</span></a>
-                </div>
-              </div>
-            </div>
-            <div class="drop">
-              <button class="drop-btn" aria-expanded="false" aria-controls="dr2">Family &amp; Community<span class="drop-x">+</span></button>
-              <div class="drop-d" id="dr2" hidden>
-                <div class="links">
-                  <a href="https://militarychildcare.csd.disa.mil/mccf/ui/#/consumerUserRegistration/true" target="_blank" rel="noopener"><b>Child care</b><span>Request voucher, get a case manager</span></a>
-                  <a href="https://faps.americasteamforchildcare.org//Default.aspx" target="_blank" rel="noopener"><b>Daycare voucher application</b><span>Submit voucher with daycare</span></a>
-                  <a href="https://www.greatschools.org/texas/austin/#schools" target="_blank" rel="noopener"><b>Great Schools</b><span>Austin school ratings</span></a>
-                  <a href="https://students.austincc.edu/military-families-center/" target="_blank" rel="noopener"><b>Military Families Center</b><span>Austin Community College</span></a>
-                  <a href="https://www.vettix.org/" target="_blank" rel="noopener"><b>Vet Tix</b><span>vettix.org</span></a>
-                </div>
-              </div>
-            </div>
-            <div class="drop">
-              <button class="drop-btn" aria-expanded="false" aria-controls="dr3">Texas &amp; Austin Logistics<span class="drop-x">+</span></button>
-              <div class="drop-d" id="dr3" hidden>
-                <div class="links">
-                  <a href="https://www.txdmv.gov/motorists/for-our-troops" target="_blank" rel="noopener"><b>For Our Troops — TxDMV</b><span>Vehicle registration &amp; plates</span></a>
-                  <a href="http://www.capmetro.org/plan/schedmap?route=550" target="_blank" rel="noopener"><b>CapMetro map</b><span>Route 550</span></a>
-                  <a href="https://maps.app.goo.gl/9bsDvKXNMaGR9kha7" target="_blank" rel="noopener"><b>ID cards — Bldg 34 DEERS</b><span>2200 W 35th St, Austin, TX 78703</span></a>
-                  <a href="https://maps.app.goo.gl/5yEgnF83unWxNGYT9" target="_blank" rel="noopener"><b>Townlake YMCA</b><span>Austin, TX</span></a>
-                </div>
-              </div>
-            </div>
-            <div class="drop">
-              <button class="drop-btn" aria-expanded="false" aria-controls="dr4">Austin Area Info / Livelihood<span class="drop-x">+</span></button>
-              <div class="drop-d" id="dr4" hidden>
-                <div class="links">
-                  <a href="https://www.austintexas.gov/" target="_blank" rel="noopener"><b>City of Austin</b><span>austintexas.gov</span></a>
-                  <a href="https://austinenergy.com/start-stop-move" target="_blank" rel="noopener"><b>Austin Energy</b><span>Start or stop utility service</span></a>
-                  <a href="https://www.austintexas.org/" target="_blank" rel="noopener"><b>Visit Austin</b><span>Events, food, things to do</span></a>
-                  <a href="https://library.austintexas.gov/" target="_blank" rel="noopener"><b>Austin Public Library</b><span>library.austintexas.gov</span></a>
-                </div>
-              </div>
-            </div>
-            <div class="drop">
-              <button class="drop-btn" aria-expanded="false" aria-controls="dr5">MCDOG Online<span class="drop-x">+</span></button>
-              <div class="drop-d" id="dr5" hidden>
-                <div class="links">
-                  <a href="https://www.information.marines.mil/Units/Marine-Corps-Software-Factory/" target="_blank" rel="noopener"><b>MCDOG website</b><span>information.marines.mil</span></a>
-                  <a href="https://www.linkedin.com/company/marine-corps-software-factory" target="_blank" rel="noopener"><b>MCDOG on LinkedIn</b><span>linkedin.com</span></a>
-                </div>
-              </div>
-            </div>
+        <!-- ---------- TAB 2: PAY AND BENEFITS ---------- -->
+        <div class="panel" id="rp-pay" role="tabpanel" hidden>
+          <div class="links">
+            <a href="https://stay-marine.com/pay-benefits/bah/" target="_blank" rel="noopener"><b>Basic Allowance for Housing</b><span>MCDOG zip: 78701</span></a>
+            <a href="https://tricare.mil/Plans/Enroll/TPR" target="_blank" rel="noopener"><b>TRICARE Prime Remote</b><span>Plan details and enrollment</span></a>
+            <a href="https://www.tricare.mil/CoveredServices/Dental/ADDP" target="_blank" rel="noopener"><b>Active Duty Dental Care</b><span>Active Duty Dental Program</span></a>
           </div>
         </div>
+
+        <!-- ---------- TAB 3: AUSTIN HOUSING / AREA GUIDE ---------- -->
+        <div class="panel" id="rp-housing" role="tabpanel" hidden>
+          <div class="links">
+            <a href="https://www.niche.com/places-to-live/search/best-neighborhoods/m/austin-metro-area/" target="_blank" rel="noopener"><b>Best Neighborhoods to Live in ATX</b><span>Niche &middot; Austin metro rankings</span></a>
+            <a href="https://www.austincrimes.com/neighborhoods/" target="_blank" rel="noopener"><b>Austin Crime Report by Neighborhood</b><span>austincrimes.com</span></a>
+            <a href="https://its.txdot.gov/its/District/AUS/map" target="_blank" rel="noopener"><b>Traffic Map</b><span>TxDOT Austin district</span></a>
+            <a href="https://data.mobility.austin.gov/" target="_blank" rel="noopener"><b>Austin Data &amp; Transportation Hub</b><span>data.mobility.austin.gov</span></a>
+            <a href="https://www.apartmentlist.com/renter-life/austin-neighborhoods-young-professionals" target="_blank" rel="noopener"><b>Austin Neighborhoods for Young Professionals</b><span>Apartment List</span></a>
+            <a href="https://do512.com/p/the-renters-guide-to-austin" target="_blank" rel="noopener"><b>Renter&rsquo;s Guide to Austin</b><span>Do512</span></a>
+            <a href="https://smartcitylocating.com/austin-apartments/" target="_blank" rel="noopener"><b>Smart City Apartment Locator</b><span>smartcitylocating.com</span></a>
+            <a href="https://www.mapsofaustin.com/austin-neighborhoods/" target="_blank" rel="noopener"><b>Austin Neighborhoods</b><span>Maps of Austin</span></a>
+            <a href="https://www.mapsofaustin.com/" target="_blank" rel="noopener"><b>Greater Austin Neighborhoods</b><span>mapsofaustin.com</span></a>
+            <a href="https://tax-office.traviscountytx.gov/properties/taxes/estimates" target="_blank" rel="noopener"><b>Travis County Property Tax Estimator</b><span>tax-office.traviscountytx.gov</span></a>
+            <a href="https://seth.teamprice.com/residential-price" target="_blank" rel="noopener"><b>Historical Home Purchase Data</b><span>Team Price Real Estate</span></a>
+            <a href="https://www.redfin.com/city/30818/TX/Austin/rental-market" target="_blank" rel="noopener"><b>Historical Lease Price Data</b><span>Redfin &middot; Austin rental market</span></a>
+            <a href="https://coautilities.com/wps/wcm/connect/occ/coa/home" target="_blank" rel="noopener"><b>City of Austin Utilities</b><span>Start or stop service</span></a>
+            <a href="https://www.powertochoose.org/" target="_blank" rel="noopener"><b>Live outside of Austin? Power to Choose Energy</b><span>powertochoose.org</span></a>
+            <a href="https://www.texasgasservice.com/home" target="_blank" rel="noopener"><b>Texas Gas Service</b><span>texasgasservice.com</span></a>
+          </div>
+        </div>
+
+        <!-- ---------- TAB 4: FAMILY AND SCHOOLS ---------- -->
+        <div class="panel" id="rp-family" role="tabpanel" hidden>
+          <div class="links">
+            <a href="https://www.greatschools.org/texas/austin/" target="_blank" rel="noopener"><b>Austin Great Schools</b><span>School ratings</span></a>
+            <a href="https://www.austinisd.org/schools/compare/4%205%206%201" target="_blank" rel="noopener"><b>Austin ISD School Comparisons</b><span>austinisd.org</span></a>
+            <a href="https://winnie.com/austin/daycares" target="_blank" rel="noopener"><b>Best Daycares in Austin</b><span>Winnie</span></a>
+            <a href="https://faps.americasteamforchildcare.org/" target="_blank" rel="noopener"><b>Daycare Voucher Application</b><span>Submit the voucher with your daycare</span></a>
+            <a href="https://militarychildcare.csd.disa.mil/" target="_blank" rel="noopener"><b>Military Child Care</b><span>Request a voucher, get a case manager</span></a>
+            <a href="https://students.austincc.edu/military-families-center/" target="_blank" rel="noopener"><b>Military Family Center</b><span>Austin Community College</span></a>
+            <a href="https://www.mfan.org/" target="_blank" rel="noopener"><b>Military Family Advisory Network</b><span>mfan.org</span></a>
+          </div>
+        </div>
+
+        <!-- ---------- TAB 5: COMMUNITY / GET CONNECTED ---------- -->
+        <div class="panel" id="rp-community" role="tabpanel" hidden>
+          <div class="links">
+            <a href="https://austinssc.com/" target="_blank" rel="noopener"><b>Austin Sports &amp; Social Club</b><span>austinssc.com</span></a>
+            <a href="https://www.meetup.com/new-in-austin/" target="_blank" rel="noopener"><b>New to Austin 20s/30s Meetup Group</b><span>meetup.com</span></a>
+            <a href="https://www.meet5.com/explore/united-states/austin-tx" target="_blank" rel="noopener"><b>Meet5 &mdash; ATX</b><span>meet5.com</span></a>
+            <a href="https://www.meetup.com/i-love-austin-but-i-need-some-f-g-friends/" target="_blank" rel="noopener"><b>I Just Moved to Austin, I Need F*****g Friends</b><span>Meetup group</span></a>
+            <a href="https://365thingsaustin.com/" target="_blank" rel="noopener"><b>365 Things Austin</b><span>365thingsaustin.com</span></a>
+            <a href="https://do512.com/" target="_blank" rel="noopener"><b>Do512</b><span>Events and things to do</span></a>
+            <a href="https://liteandbriteatx.com/" target="_blank" rel="noopener"><b>Lite + Brite ATX Events</b><span>liteandbriteatx.com</span></a>
+            <a href="https://www.austinymca.org/membership/military-discounts/" target="_blank" rel="noopener"><b>Greater YMCA Austin &mdash; Military Discounts</b><span>austinymca.org</span></a>
+            <a href="https://www.vettix.org/" target="_blank" rel="noopener"><b>Vet Tix</b><span>vettix.org</span></a>
+          </div>
+        </div>
+
+        <!-- ---------- TAB 6: NEW TO AUSTIN ---------- -->
+        <div class="panel" id="rp-newcomer" role="tabpanel" hidden>
+          <div class="links">
+            <a href="https://do512.com/p/survive-airport-during-holidays" target="_blank" rel="noopener"><b>Austin Airport Survival</b><span>Do512</span></a>
+            <a href="https://do512.com/p/the-austin-slang-dictionary" target="_blank" rel="noopener"><b>Austin Slang Dictionary</b><span>Do512</span></a>
+            <a href="https://do512.com/p/so-ya-just-moved-here" target="_blank" rel="noopener"><b>Discover Austin</b><span>Do512 &middot; So ya just moved here</span></a>
+            <a href="https://www.austintexas.org/austin-insider-blog/blog/post/first-timers-guide/" target="_blank" rel="noopener"><b>Austin First Timer Guide</b><span>Visit Austin</span></a>
+            <a href="https://www.txdmv.gov/motorists/for-our-troops" target="_blank" rel="noopener"><b>For Our Troops &mdash; TxDMV</b><span>Vehicle registration &amp; plates</span></a>
+            <a href="https://maps.app.goo.gl/9bsDvKXNMaGR9kha7" target="_blank" rel="noopener"><b>ID cards &mdash; Bldg 34 DEERS</b><span>2200 W 35th St, Austin, TX 78703</span></a>
+            <a href="http://www.capmetro.org/plan/schedmap?route=550" target="_blank" rel="noopener"><b>CapMetro map</b><span>Route 550</span></a>
+            <a href="https://maps.app.goo.gl/5yEgnF83unWxNGYT9" target="_blank" rel="noopener"><b>Townlake YMCA</b><span>Austin, TX</span></a>
+            <a href="https://austinenergy.com/start-stop-move" target="_blank" rel="noopener"><b>Austin Energy</b><span>Start or stop utility service</span></a>
+            <a href="https://www.austintexas.gov/" target="_blank" rel="noopener"><b>City of Austin</b><span>austintexas.gov</span></a>
+            <a href="https://www.austintexas.org/" target="_blank" rel="noopener"><b>Visit Austin</b><span>Events, food, things to do</span></a>
+            <a href="https://library.austintexas.gov/" target="_blank" rel="noopener"><b>Austin Public Library</b><span>library.austintexas.gov</span></a>
+          </div>
+        </div>
+        <!-- ---------- TAB 7: MCDOG ---------- -->
+        <div class="panel" id="rp-mcdog" role="tabpanel" hidden>
+          <div class="links">
+            <a href="https://www.information.marines.mil/Units/Marine-Corps-Software-Factory/" target="_blank" rel="noopener"><b>MCDOG website</b><span>information.marines.mil</span></a>
+            <a href="https://www.linkedin.com/company/marine-corps-software-factory" target="_blank" rel="noopener"><b>MCDOG on LinkedIn</b><span>linkedin.com</span></a>
+          </div>
+        </div>
+
       </section>
 
       <!-- ===== 12 DIRECTORY ===== -->
@@ -1289,7 +1302,7 @@ const SECTIONS = [
   {id:"advanced",   n:"08", t:"Advanced training", k:"product manager designer pm ux ui visual design research figma tailwind accessibility 508 wcag ethics jobs to be done story mapping roadmap"},
   {id:"onsite",     n:"09", t:"Onsite & logistics", k:"innovation tower parking garage gym badge swag offsite austin red river"},
   {id:"tad",        n:"10", t:"Temporary duty",  k:"tad dts conops travel sharepoint tracker director approval"},
-  {id:"resources",  n:"11", t:"Resources",       k:"books reading cs50 odin boot.dev discipline resources bah pay benefits housing childcare schools family community texas austin area info livelihood utilities tricare capmetro mcdog online linkedin"},
+  {id:"resources",  n:"11", t:"Resources",       k:"books reading cs50 odin boot.dev discipline resources pay benefits bah tricare dental housing neighborhoods rent apartment utilities property tax family schools daycare childcare community meetup ymca vet tix new to austin txdmv deers id card capmetro ymca library visit austin mcdog online linkedin"},
   {id:"directory",  n:"12", t:"Directory",       k:"contacts phone email ortiz oblak arrieta averette proffitt sherlund slone references mco far"}
 ];
 
@@ -1435,7 +1448,7 @@ document.querySelectorAll('[data-d]').forEach(b => {
 });
 paintDress('business');
 
-/* ============ RESOURCES TABS + DROPDOWNS ============ */
+/* ============ RESOURCES TABS ============ */
 /* Content lives in src/sections/12-resources.html; this only toggles visibility. */
 document.querySelectorAll('[data-r]').forEach(btn => {
   btn.addEventListener('click', () => {
@@ -1445,15 +1458,6 @@ document.querySelectorAll('[data-r]').forEach(btn => {
       const panel = document.getElementById('rp-' + b.dataset.r);
       if (panel) panel.hidden = !on;
     });
-  });
-});
-
-document.querySelectorAll('.drop-btn').forEach(btn => {
-  btn.addEventListener('click', () => {
-    const drop = btn.closest('.drop'), body = drop.querySelector('.drop-d');
-    const open = drop.classList.toggle('open');
-    body.hidden = !open;
-    btn.setAttribute('aria-expanded', String(open));
   });
 });
 
